@@ -1,0 +1,8 @@
+.venv/
+data/
+logs/
+pilot/
+__pycache__/
+*.tmp
+# model replies (some answer harmful prompts) stay local
+results/**/*.jsonl
