@@ -53,8 +53,8 @@ Models: Qwen2.5-7B-Instruct, Phi-3.5-mini-instruct.
 
 ```bash
 pip install -r requirements.txt && python -m pytest -q   # checks, no GPU needed
-bash launch.sh                                           # cluster: setup + pilot
-bash launch.sh full                                      # full run, then scoring
+bash launch.sh                                           # cluster: setup, test, full run, scoring
+bash status.sh                                           # progress and results
 ```
 
 Model replies are written under `results/` and are not committed.

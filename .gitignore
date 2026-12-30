@@ -6,3 +6,4 @@ __pycache__/
 *.tmp
 # model replies (some answer harmful prompts) stay local
 results/**/*.jsonl
+.setup_done
