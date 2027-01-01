@@ -12,7 +12,9 @@ if [ -n "$(squeue -h -u "$USER" -n qtpilot,qtrust,qtscore)" ]; then
 fi
 [ -f .setup_done ] || bash slurm/setup.sh
 # Qwen2.5-7B does not fit an 11 GB card, so ask for an H200 by name.
-GPU=$(sinfo -h -p Teaching -o "%G" | tr ',' '\n' | grep -io 'gpu:[a-z0-9_.-]*h200[a-z0-9_.-]*' | head -1 || true)
+LIST=$(sinfo -h -p Teaching -o "%G" | tr ',' '\n' | grep -io 'gpu:[a-z0-9_.-]*h200[a-z0-9_.-]*' || true)
+# a 71 GB slice is enough and usually queues less than a whole card
+GPU=$( { grep 'h200_3g' <<< "$LIST"; echo "$LIST"; } | head -1)
 if [ -z "$GPU" ]; then
     echo "No H200 found on partition Teaching. Nothing submitted. GPU types listed there:"
     sinfo -h -p Teaching -o "%G %N"
